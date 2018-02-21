@@ -5,4 +5,4 @@
 - [Documentation](Documentation)
 
 # Release Notes
-- [Release v1.0.x](Release v1.0.x)
+- Release [v1.0.x](v1.0.x)
