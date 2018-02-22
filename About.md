@@ -2,7 +2,7 @@
 > `asciimoticon-core` is a library that allows users to create ASCII emoticons into their web applications with ease.
 
 #### Author's Notes
-`Asciimoticon` is name which combines of `ASCII` and `emoticon`. I'll be using this terminology to refer to emoticons made up of letters and symbols. 
+`Asciimoticon` is name which combines the words `ASCII` and `emoticon`. I'll be using this terminology to refer to emoticons made up of letters and symbols. 
 
 I had looked at multiple asciimoticon node modules and most of them follows a theme of having a set of predefined faces and using these mappings to replace text into an asciimoticon. For example, if you type `afraid` into a text box, the module would automatically change it to `(ㆆ _ ㆆ)`.
 
