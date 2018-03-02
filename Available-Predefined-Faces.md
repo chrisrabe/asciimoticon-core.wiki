@@ -166,6 +166,7 @@
 |(/¯◡ ‿ ◡)/¯ ~ ┻━┻ | magicflip |
 |\(°^°)/ | meep |
 |ಠ_ಠ | meh |
+|Ƨ| miniscule, backward-S|
 |ಡ_ಡ | mistyeyes |
 |༼ ༎ຶ ෴ ༎ຶ༽ | monster |
 |♮ | natural |
@@ -176,6 +177,7 @@
 |(っˆڡˆς) | nom,yummy,delicious |
 |♫ | note,sing |
 |☢ | nuclear,radioactive,nukular |
+|ᄂ| nwin|
 |~=[,,_,,]:3 | nyan |
 |@^@ | nyeh |
 |( º﹃º ) | ohshit |
@@ -243,6 +245,7 @@
 |(ಥ﹏ಥ) | tears |
 |୧༼ಠ益ಠ༽︻╦╤─ | terrorist |
 |\(^-^)/ | thanks,thankyou,ty |
+|Ө| theta, angle|
 |⸫ | therefore,so |
 |⅜ | 3/8 |
 ||=-(¤)-=| | tiefighter |
