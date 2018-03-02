@@ -83,12 +83,12 @@ console.log(template.content); // {key2: 'value2'}
 ```
 const template = builder.template();
 template.map('key1', 'value1');
-template.map('key1', 'value2'); //overwrite template
+template.map('key1', 'value2'); //overwrite key1 inside the template
 console.log(template.content); // {key1: 'value2'}
 ```
 #### Defining custom text modules
 ```
-// This one is used if you want your custom text module
+// This one is used if you want a custom text module
 const template = builder.template();
 template.map('customtext', (text) => { //do stuff here });
 // If you pass this into the parse function, you can use it by calling (customtext,value)
