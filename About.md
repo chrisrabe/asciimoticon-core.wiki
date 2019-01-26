@@ -4,7 +4,7 @@
 #### Author's Notes
 `Asciimoticon` combines the words `ASCII` and `emoticon`. I'll be using this terminology to refer to emoticons made up of letters and symbols. 
 
-I looked at multiple asciimoticon node modules and most of them follows a theme of having a set of predefined faces and using these mappings to replace text into an asciimoticon. For example, if you type `afraid` into a text box, the module would automatically change it to `(ㆆ _ ㆆ)`.
+I looked at multiple asciimoticon node modules in the npm registry and most of them follows a theme of having a set of predefined faces and using these mappings to replace text into an asciimoticon. For example, if you type `afraid` into a text box, the module would automatically change it to `(ㆆ _ ㆆ)`.
 
 That's very cool, but where is the fun in that? Wouldn't it be great if you give the users power to create their custom asciimoticons instead? Wouldn't it be great if users can name their own asciimoticon creations? I then looked up an asciimoticon generator online and the closest I can get to was the [lenny face generator](https://lenny-face-generator.textsmilies.com). 
 
