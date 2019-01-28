@@ -13,13 +13,13 @@
 # Number Module
 | Function        | Description   |
 | ------------- |:-------------:|
-|`dice(amount)`|Retrieves a die with circles specified by the `amount` parameter. `amount` must be within 1 - 6|
+|`dice(amount:number)`|Retrieves a die with circles specified by the `amount` parameter. `amount` must be within 1 - 6|
 |`randomDice()`|Retrieves a random die.|
-|`loading(percent)`|Creates a loading bar that contains a shaded section which symbolises the `percent` parameter passed.|
-|`dollarbill(amount)`|Creates a dollar bill that has the value of the `amount` parameter passed.|
+|`loading(percent:number)`|Creates a loading bar that contains a shaded section which symbolises the `percent` parameter passed.|
+|`dollarbill(amount:number)`|Creates a dollar bill that has the value of the `amount` parameter passed.|
 
 # Faces Module
-This is a map which contains the asciimoticon and the words associated to it. 
+This is a map which contains the asciimoticon and the words associated with it. 
 ```
 const faces = core.faces;
 
@@ -29,7 +29,19 @@ for (var faceName in faces) {
 }
 ```
 
-Each object in the map contains `words` and `ascii` properties. To retrieve a specific face, simply access it by passing the name of the asciimoticon into the map. Here's a list of [all available faces](https://github.com/chrisrabe/asciimoticon-core/wiki/Available-Predefined-Faces). 
+Each object in the map contains `words` and `ascii` properties. To retrieve a specific face, simply access it by passing the name of the asciimoticon into the map. Here's a list of [all available faces](https://github.com/chrisrabe/asciimoticon-core/wiki/Available-Predefined-Faces).
+
+# Symbols Module
+ This is a map which contains the asciimoticon and the words associated with it. This is similar to the faces module, but it consists of symbols only.
+
+```
+const symbols = core.symbols;
+
+for (var name in symbols) {
+    const symbol = symbols[name];
+    console.log(`|${symbol.ascii} | ${symbol.words} |`); // TOO MANY TO DEFINE
+}
+```
 
 # Themes Module
 This is a map which contains themes mapped to arrays of asciimoticons related to that theme.
@@ -58,8 +70,20 @@ const weapon = parts.weapon;
 | Function        | Description   |
 | ------------- |:-------------:|
 |`template()`|creates a new template object. Always use this if you want user define mappings.|
-|`parse(text:string, options?: object, template?: object)`|parses the text and converts delimited words with asciimoticons|
+|`textTemplate(keyword:string, table:object, backwards?:boolean)` | Creates a template used for replacing characters using the custom key-value table mapping |
+|`parse(text:string, options?:object, template?:object)`|parses the text and converts delimited words with asciimoticons|
 |`build(sequence: string[], template: object)`|Builds an asciimoticon using the sequence and the custom mapping|
+|`createReversedTable(baseString?:string)` | Creates a table that maps the alphabet to its reversed equivalent. If a parameter is passed, it ensures that all the characters in the string are unique and then maps the value to the character at the opposite end of the string. |
+|`createBinaryTable(baseString:string)`| Creates a table which maps the characters of the base string to its binary equivalent. This function ensures that all the characters in the string are unique and then creates a mapping using the unique characters. |
+
+## Template Objects
+Both `textTemplate` and `template` functions create an object that supports these functions. You can retrieve its values by using the `content` property.
+
+| Function        | Description   |
+| ------------- |:-------------:|
+| `map(key:string, value:string` | Inserts the key-value pairs into the content |
+| `delete(key:string)` | Deletes the value with the key |
+| `merge(templates:object[])`| Creates a new template with combined values of all the templates passed. The merge only includes key-value pairs that do not exist in the current template you are calling the function from. |
 
 ## Builder Module Usage
 ### Templates
@@ -85,6 +109,28 @@ const template = builder.template();
 template.map('key1', 'value1');
 template.map('key1', 'value2'); //overwrite key1 inside the template
 console.log(template.content); // {key1: 'value2'}
+```
+### Merging multiple templates
+```
+// create text template and normal template
+const table = builder.createReversedTable();
+const textTemplate = builder.textTemplate('reversed', table); // { reversed: function(string) }
+
+const template1 = builder.template();
+template1.map('key1', 'value1'); // { key1: 'value1' }
+const template2 = builder.template();
+template2.map('key1', 'value2');
+template2.map('key2', 'value3');
+
+// merge two templates
+const mergedTemplate = template.merge([textTemplate, template2]);
+console.log(mergedTemplate.content);
+// { 
+//    key1: 'value1',
+//    key2: 'value3',
+//    reversed: function(string)
+// }
+
 ```
 #### Defining custom text modules
 ```
@@ -152,3 +198,10 @@ const sequence = ['fL', 'eL', 'm', 'eR', 'fR'];
 const output = builder.build(sequence, template);
 console.log(output); //(o_o)
 ```
+
+# Helper Module
+
+| Function        | Description   |
+| ------------- |:-------------:|
+| `transpose(str:string, table:object, backwards:boolean)`| Creates a new string from the table. If the backwards flag is set to true, it returns the new string backwards |
+| `find(partial:string)` | Finds all the faces related to the partial string |
